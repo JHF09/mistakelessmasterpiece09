@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mistakeless Masterpiece</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a0a2e 50%, #0a0a0a 100%);
+            color: #e0e0e0;
+            line-height: 1.8;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Animated background elements */
+        .background-glow {
+            position: fixed;
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 100, 100, 0.1) 0%, transparent 70%);
+            filter: blur(80px);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .glow-1 {
+            top: -50px;
+            right: -50px;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .glow-2 {
+            bottom: -100px;
+            left: -100px;
+            animation: float 10s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(30px, 30px); }
+        }
+
+        header {
+            position: relative;
+            text-align: center;
+            padding: 80px 20px 40px;
+            perspective: 1000px;
+        }
+
+        h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            text-shadow: 0 0 20px rgba(255, 100, 100, 0.5),
+                         0 0 40px rgba(100, 100, 255, 0.3);
+            animation: fadeIn 1.5s ease-out;
+            position: relative;
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            color: #b0b0b0;
+            font-style: italic;
+            letter-spacing: 1px;
+            margin-bottom: 50px;
+            animation: fadeIn 2s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .content-wrapper {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 30px 80px;
+        }
+
+        .story-section {
+            background: rgba(20, 20, 40, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 100, 100, 0.2);
+            border-radius: 10px;
+            padding: 50px;
+            margin-bottom: 50px;
+            position: relative;
+            overflow: hidden;
+            animation: slideUp 1s ease-out;
+        }
+
+        .story-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(255, 100, 100, 0.5), transparent);
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .story-section p {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            line-height: 2;
+        }
+
+        .story-section p:last-child {
+            margin-bottom: 0;
+        }
+
+        .paradox-box {
+            background: rgba(255, 100, 100, 0.05);
+            border-left: 4px solid #ff6464;
+            padding: 30px;
+            margin: 40px 0;
+            font-style: italic;
+            font-size: 1.15rem;
+            position: relative;
+        }
+
+        .paradox-box::before {
+            content: '✦';
+            position: absolute;
+            left: -15px;
+            top: -15px;
+            font-size: 2rem;
+            color: #ff6464;
+        }
+
+        .artist-cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 60px 0;
+        }
+
+        .card {
+            background: rgba(30, 10, 40, 0.8);
+            border: 1px solid rgba(255, 100, 100, 0.3);
+            padding: 40px;
+            border-radius: 8px;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .card:hover {
+            border-color: rgba(255, 100, 100, 0.6);
+            background: rgba(30, 10, 40, 0.95);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255, 100, 100, 0.2);
+        }
+
+        .card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: #ff6464;
+        }
+
+        .card p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .glitch-text {
+            position: relative;
+            display: inline-block;
+        }
+
+        .glitch-text::before,
+        .glitch-text::after {
+            content: attr(data-text);
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .glitch-text::before {
+            animation: glitch 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite;
+            color: #ff6464;
+            z-index: -1;
+            text-shadow: -2px 0 #ff0000;
+        }
+
+        .glitch-text::after {
+            animation: glitch 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite reverse;
+            color: #6464ff;
+            z-index: -2;
+            text-shadow: -2px 0 #0000ff;
+        }
+
+        @keyframes glitch {
+            0% {
+                clip-path: inset(40% 0 61% 0);
+                transform: translate(0);
+            }
+            20% {
+                clip-path: inset(92% 0 1% 0);
+                transform: translate(-2px, 2px);
+            }
+            40% {
+                clip-path: inset(43% 0 1% 0);
+                transform: translate(-2px, -2px);
+            }
+            60% {
+                clip-path: inset(25% 0 58% 0);
+                transform: translate(2px, 2px);
+            }
+            80% {
+                clip-path: inset(54% 0 7% 0);
+                transform: translate(2px, -2px);
+            }
+            100% {
+                clip-path: inset(58% 0 43% 0);
+                transform: translate(0);
+            }
+        }
+
+        .divider {
+            width: 100px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #ff6464, transparent);
+            margin: 40px auto;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: #808080;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255, 100, 100, 0.1);
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            .artist-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .story-section {
+                padding: 30px;
+            }
+
+            .subtitle {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="background-glow glow-1"></div>
+    <div class="background-glow glow-2"></div>
+
+    <header>
+        <h1>Mistakeless Masterpiece</h1>
+        <p class="subtitle">A pact with perfection. A journey into imperfection.</p>
+    </header>
+
+    <div class="content-wrapper">
+        <div class="story-section">
+            <p>Two artists received an unholy offer: create a <strong>mistakeless masterpiece</strong>, and the price was their soul.</p>
+            <p>The first artist stood at the crossroads of ambition and fear. He trembled at the impossibility of perfection, at the weight of a thousand brushstrokes, each one demanding flawlessness. He turned away. He surrendered.</p>
+            <p>The second artist smiled.</p>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="artist-cards">
+            <div class="card">
+                <h3>The First Artist</h3>
+                <p>Gave up at the threshold of infinity. Fear won. The devil laughed.</p>
+            </div>
+            <div class="card">
+                <h3>The Second Artist</h3>
+                <p>Spent 20 years perfecting his art. Day after day. Brush stroke after brush stroke. Inch by inch toward divinity.</p>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="story-section">
+            <p>For two decades, he labored. His hands bled. His eyes failed. His mind twisted and reformed itself a thousand times over. And when he finally unveiled his work to the world, something impossible became clear:</p>
+
+            <div class="paradox-box">
+                <strong>His masterpiece contained only mistakes.</strong>
+            </div>
+
+            <p>But the artist knew something the devil did not. He understood that a masterpiece with even a <em>tiny</em> mistake falls into the chasm of imperfection—classified not as art, but as failure. The world had taught him this cruel law.</p>
+
+            <p>So he made a choice that transcended the bargain itself:</p>
+
+            <p>He created art that was <strong>entirely mistakes</strong>, yet through the power of intention and vision, these mistakes became his artstyle. Every flaw was deliberate. Every error was calculated. The flaws <em>became</em> the masterpiece.</p>
+
+            <p style="margin-top: 30px; color: #ff6464;"><strong>The devil had asked for the impossible. The artist gave him the paradox.</strong></p>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="story-section" style="text-align: center; background: rgba(255, 100, 100, 0.05); border-color: rgba(255, 100, 100, 0.4);">
+            <p style="font-size: 1.4rem; font-style: italic; color: #ff9696;">Art itself is about lies thrown as images.</p>
+            <p style="margin-top: 20px; font-size: 1rem; color: #b0b0b0;">The artist discovered the truth: perfection and imperfection are not opposites.</p>
+            <p style="color: #b0b0b0;">They are mirrors reflecting the same infinite possibility.</p>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Mistakeless Masterpiece | A novel of paradox and creation</p>
+    </footer>
+</body>
+</html>
